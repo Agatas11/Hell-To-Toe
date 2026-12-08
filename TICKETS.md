@@ -38,6 +38,7 @@ A ticket is one small, testable piece of work. Each ticket says **what** needs d
 | HTT-21 | Logo too small to read on mobile | Design | Medium | S | | Done |
 | HTT-22 | Indexing metadata (robots, canonical) | SEO | Low | S | | Done |
 | HTT-23 | Reduce layout shift while fonts load | Performance | Low | S | | To do |
+| HTT-24 | Contact section: text left, logo right | Design | Low | S | | Done |
 
 ---
 
@@ -277,4 +278,14 @@ Praised and kept as they are: colours and shoe theme, dark mode, prices, simple 
 
 **Acceptance criteria**
 - [ ] Lighthouse (Chrome DevTools → Lighthouse) reports a Cumulative Layout Shift below 0.1 on mobile.
+
+---
+
+### HTT-24 – Contact section: text left, logo right ✅
+**Why:** We tried a test version and liked it better than the centred layout. It reads more easily and the logo gets more space.
+
+**Acceptance criteria**
+- [x] On desktop the heading, text, button and address are left-aligned, with a large logo (up to 240 px) on the right.
+- [x] On phones a smaller logo (96 px) sits top-right with the heading wrapping around it, and nothing scrolls sideways.
+- [x] Works in light and dark mode.
 

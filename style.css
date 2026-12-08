@@ -232,11 +232,6 @@ main > section {
   display: none;
 }
 
-.contact-logo {
-  display: block;
-  margin: 0 auto 1.5rem;
-}
-
 /*  Buttons  */
 .button {
   display: inline-block;
@@ -671,22 +666,48 @@ main > section.quick-facts {
   outline-offset: 3px;
 }
 
-/*  Contact  */
+/*  Contact (HTT-24: text on the left, logo on the right)  */
 main > section.contact {
   max-width: none;
   background: var(--primary);
   color: var(--background);
-  text-align: center;
 }
 
-.contact > p {
+.contact-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4rem);
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+/* The logo comes first in the HTML (so it can float on phones),
+   but sits in the right-hand column on bigger screens */
+.contact-logo-wrap {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.contact-text {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.contact-text > p {
   max-width: 48ch;
-  margin: 0 auto 2rem;
+  margin: 0 0 2rem;
+}
+
+.contact-logo {
+  display: block;
+  width: clamp(140px, 22vw, 240px);
+  height: auto;
 }
 
 .contact address {
   font-style: normal;
-  margin-top: 3rem;
+  margin-top: 2.5rem;
 }
 
 .contact address p {
@@ -705,8 +726,8 @@ main > section.contact {
   color: var(--button-label);
 }
 
-.contact > p.directions {
-  margin: 1.5rem auto 0;
+.contact-text > p.directions {
+  margin: 1.5rem 0 0;
   font-weight: 700;
 }
 
@@ -782,6 +803,24 @@ main > section.contact {
 
   .brand-tagline {
     font-size: 0.78rem;
+  }
+
+  /* Contact: small logo on the right, text flows around it */
+  .contact-inner {
+    display: block;
+  }
+
+  .contact-logo-wrap {
+    float: right;
+    margin: 0 0 0.75rem 1rem;
+  }
+
+  .contact-logo {
+    width: 96px;
+  }
+
+  .contact address {
+    clear: both;
   }
 
   /* Theme button shrinks to an icon; the text stays for screen readers */
