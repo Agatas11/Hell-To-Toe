@@ -39,6 +39,7 @@ A ticket is one small, testable piece of work. Each ticket says **what** needs d
 | HTT-22 | Indexing metadata (robots, canonical) | SEO | Low | S | | Done |
 | HTT-23 | Reduce layout shift while fonts load | Performance | Low | S | | To do |
 | HTT-24 | Contact section: text left, logo right | Design | Low | S | | Done |
+| HTT-25 | Old stylesheet loaded on tablet | Bug | High | S | | Done |
 
 ---
 
@@ -288,4 +289,14 @@ Praised and kept as they are: colours and shoe theme, dark mode, prices, simple 
 - [x] On desktop the heading, text, button and address are left-aligned, with a large logo (up to 240 px) on the right.
 - [x] On phones a smaller logo (96 px) sits top-right with the heading wrapping around it, and nothing scrolls sideways.
 - [x] Works in light and dark mode.
+
+---
+
+### HTT-25 – Old stylesheet loaded on tablet ✅
+**Problem:** On a tablet the new page showed both logos, a visible "Skip to content" link, an unstyled Menu button and a centred contact section. The new `index.html` was loading the old `style.css`, either because the file wasn't replaced or because the browser used an old saved copy.
+
+**Fix:** `index.html` now loads `style.css?v=4` and `script.js?v=4`. When the CSS or JS changes, raise the number (v=5, v=6…) so every browser fetches the new file.
+
+**Acceptance criteria**
+- [x] After replacing the whole project folder, the tablet shows one logo, the tagline under the name, no Menu button and the side-by-side contact section.
 
