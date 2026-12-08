@@ -1,263 +1,339 @@
 <!DOCTYPE html>
 <!-- Agata Świrska, Jane Munywoki -->
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Heel To Toe</title>
-        <meta name="description" content="Heel To Toe is a shoe repair workshop in Szczecin offering heel and sole repairs, cleaning, polishing, stretching, and custom insoles.">
-        <link rel="icon" href="Images/logo-dark.svg" type="image/svg+xml">
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <style>
-            :root {
-                --primary: #190F0A;
-                --secondary: #756255;
-                --background: #F5EDE3;
-                --accent: #472C1C;
-                --white: #FFFFFF;
-                --button-label: var(--white);
-                color-scheme: light;
-            }
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Heel To Toe – Shoe repair and care in Szczecin</title>
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://heeltotoe.pl/">
+    <meta name="description" content="Heel To Toe is a shoe repair workshop in Szczecin offering heel and sole repairs, cleaning, polishing, stretching, and custom insoles.">
 
-            :root[data-theme="dark"] {
-                --primary: #F5EDE3;
-                --secondary: #C0A995;
-                --background: #190F0A;
-                --accent: #C9956B;
-                --button-label: #190F0A;
-                color-scheme: dark;
-            }
+    <!-- HTT-15: preview when the link is shared (image URLs must be absolute) -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://heeltotoe.pl/">
+    <meta property="og:title" content="Heel To Toe – Shoe repair and care in Szczecin">
+    <meta property="og:description" content="Repair before replace: heels, soles, cleaning, stretching and custom insoles. Send a photo and get a price before you come in.">
+    <meta property="og:image" content="https://heeltotoe.pl/Images/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Heel To Toe logo with the text: Shoe repair and care in Szczecin">
+    <meta name="twitter:card" content="summary_large_image">
 
-            * { box-sizing: border-box; }
-            html { scroll-behavior: smooth; }
-            body {
-                margin: 0;
-                background: var(--background);
-                color: var(--primary);
-                font-family: "Nunito", "Segoe UI", Arial, sans-serif;
-                font-size: 1.0625rem;
-                line-height: 1.6;
-            }
-            h1, h2, h3 {
-                margin: 0 0 0.5em;
-                font-family: "Fredoka", "Trebuchet MS", sans-serif;
-                font-weight: 600;
-                line-height: 1.15;
-            }
-            h1 { font-size: clamp(2.4rem, 6vw, 4rem); }
-            a { color: var(--accent); }
-            a:focus-visible, .theme-toggle:focus-visible {
-                outline: 3px solid var(--secondary);
-                outline-offset: 3px;
-            }
-            main > section {
-                max-width: 1080px;
-                margin: 0 auto;
-                padding: clamp(3.5rem, 7vw, 5rem) 1.5rem;
-            }
-            .site-header {
-                position: sticky;
-                top: 0;
-                z-index: 10;
-                display: flex;
-                flex-wrap: wrap;
-                align-items: center;
-                justify-content: space-between;
-                gap: 1rem;
-                padding: 0.75rem 1.5rem;
-                background: var(--background);
-                border-bottom: 2px solid var(--primary);
-            }
-            .brand {
-                display: flex;
-                align-items: center;
-                gap: 0.6rem;
-                color: var(--primary);
-                font-family: "Fredoka", "Trebuchet MS", sans-serif;
-                font-size: 1.5rem;
-                font-weight: 600;
-                text-decoration: none;
-            }
-            .site-header ul {
-                display: flex;
-                flex-wrap: wrap;
-                align-items: center;
-                gap: 0.5rem 1.5rem;
-                margin: 0;
-                padding: 0;
-                list-style: none;
-            }
-            .site-header nav a {
-                color: var(--primary);
-                font-weight: 700;
-                text-decoration: none;
-            }
-            .site-header nav .nav-cta {
-                padding: 0.5rem 1.1rem;
-                border-radius: 999px;
-                background: var(--accent);
-                color: var(--button-label);
-            }
-            .theme-toggle {
-                min-height: 44px;
-                padding: 0.45rem 0.9rem;
-                border: 2px solid var(--primary);
-                border-radius: 999px;
-                background: transparent;
-                color: var(--primary);
-                font: inherit;
-                font-weight: 700;
-            }
-            .hero {
-                display: grid;
-                grid-template-columns: 1.4fr 1fr;
-                align-items: center;
-                gap: 2rem;
-                min-height: 80vh;
-            }
-            .hero-text p { max-width: 34ch; font-size: 1.25rem; }
-            .hero-actions {
-                display: flex;
-                flex-wrap: wrap;
-                align-items: center;
-                gap: 1.5rem;
-                margin-top: 2rem;
-            }
-            .hero-actions .link { font-weight: 700; }
-            .button {
-                display: inline-block;
-                padding: 0.9rem 1.8rem;
-                border-radius: 999px;
-                background: var(--accent);
-                color: var(--button-label);
-                font-weight: 700;
-                text-decoration: none;
-            }
-            @media (max-width: 760px) {
-                .hero { grid-template-columns: 1fr; min-height: auto; }
-                main > section { padding: clamp(3rem, 7vw, 3.5rem) 1.25rem; }
-            }
-        </style>
-        <link rel="preload" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@400;500;600;700&amp;display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-        <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@400;500;600;700&amp;display=swap"></noscript>
-        <link rel="preload" href="style.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-        <noscript><link rel="stylesheet" href="style.css"></noscript>
-        <script src="script.js" defer></script>
-    </head>
-    <body>
-        <header class="site-header">
-  <a href="#top" class="brand">
-    <img src="Images/logo-dark.svg" data-light-src="Images/logo-dark.svg" data-dark-src="Images/logo-light.svg" alt="" width="56" height="56" class="logo">
-    <span>Heel To Toe</span>
-  </a>
-  <nav aria-label="Main menu">
-    <ul>
-      <li><a href="#services">Services</a></li>
-      <li><a href="#how">How it works</a></li>
-      <li><a href="#why">Why us</a></li>
-      <li><a href="#contact" class="nav-cta">Book a repair</a></li>
-    </ul>
-  </nav>
-  <button class="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
-</header>
-<main id="top">
+    <!-- HTT-02: set the theme before anything is drawn, so dark mode doesn't flash -->
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var saved = null;
+        try { saved = localStorage.getItem("theme"); } catch (e) {}
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        root.dataset.theme = saved || (prefersDark ? "dark" : "light");
+        root.classList.add("js");
+      })();
+    </script>
 
-  <section class="hero">
-    <div class="hero-text">
-      <h1>Your favourite shoes deserve a second life.</h1>
-      <p>Heel To Toe is a small shoe workshop. We fix worn heels, loose soles and tired leather, so you can keep walking in the shoes you already love.</p>
-      <div class="hero-actions">
-        <a href="#contact" class="button">Book a repair</a>
-        <a href="#services" class="link">See services and prices</a>
+    <link rel="icon" href="Images/logo-dark.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@400;500;600;700&amp;display=swap">
+    <!-- HTT-07: all styles live in style.css only -->
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <a href="#top" class="brand">
+        <!-- Two logos; CSS shows the one that fits the current theme (no flash on load) -->
+        <img src="Images/logo-dark.svg" alt="" width="64" height="64" class="logo show-light">
+        <img src="Images/logo-light.svg" alt="" width="64" height="64" class="logo show-dark">
+        <span class="brand-text">
+          <span class="brand-name">Heel To Toe</span>
+          <span class="brand-tagline">Shoe repair &amp; care</span>
+        </span>
+      </a>
+
+      <div class="header-buttons">
+        <!-- HTT-05: the label says what the button will do; no aria-pressed -->
+        <button class="theme-toggle" type="button"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark mode</span></button>
+        <!-- HTT-09: only shown on small screens when JavaScript runs -->
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu">Menu</button>
       </div>
-    </div>
-    <svg class="hero-art" viewBox="0 0 400 400" role="img" aria-labelledby="hero-art-title">
-      <title id="hero-art-title">A leather Chelsea boot with a fresh new heel, next to a cobbler's hammer</title>
-      <circle class="art-backdrop" cx="200" cy="205" r="175"/>
-      <ellipse class="art-shadow" cx="215" cy="338" rx="150" ry="12"/>
-      <g class="art-hammer" transform="rotate(-35 300 130)">
-        <rect class="art-handle" x="292" y="96" width="16" height="130" rx="7"/>
-        <rect class="art-metal" x="258" y="76" width="84" height="30" rx="8"/>
-      </g>
-      <g class="art-boot">
-        <path class="art-tab" d="M118 124 L122 92 Q130 84 138 92 L142 124"/>
-        <path class="art-leather" d="M108 122 H196 L200 204 C238 216 292 226 322 246 C348 260 354 288 336 298 H94 C86 258 94 196 108 122 Z"/>
-        <path class="art-elastic" d="M152 126 H182 L186 206 Q168 218 150 206 Z"/>
-        <path class="art-sole" d="M150 296 H338 C350 297 350 312 340 314 H150 Z"/>
-        <path class="art-heel" d="M90 296 H158 V330 H95 Z"/>
-        <line class="art-stitch" x1="104" y1="286" x2="326" y2="286"/>
-        <path class="art-shine" d="M232 230 C258 236 284 244 304 256"/>
-      </g>
-      <g class="art-sparkle">
-        <path d="M352 210 l5 13 l13 5 l-13 5 l-5 13 l-5 -13 l-13 -5 l13 -5 Z"/>
-        <path d="M60 190 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3 Z"/>
-        <path d="M84 96 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3 Z"/>
-      </g>
-    </svg>
-  </section>
-<section id="services" class="services">
-  <h2>What we do</h2>
-  <p class="section-intro">Bring us any pair: sneakers, office shoes, boots or heels.</p>
-  <div class="service-list">
-    <article class="service">
-      <h3>Heel and sole repair</h3>
-      <p>New heel tips, resoling and glued or stitched soles that hold for years, not weeks.</p>
-      <p class="price">from 40 zł</p>
-    </article>
-    <article class="service">
-      <h3>Cleaning and polishing</h3>
-      <p>Deep cleaning for sneakers and a proper polish for leather, so your shoes look new again.</p>
-      <p class="price">from 30 zł</p>
-    </article>
-    <article class="service">
-      <h3>Fit and comfort</h3>
-      <p>Shoe stretching and custom insoles for pairs that pinch, slip or make your feet ache.</p>
-      <p class="price">from 50 zł</p>
-    </article>
-  </div>
-</section>
-<section id="how" class="how">
-  <h2>How it works</h2>
-  <ol class="steps">
-    <li>
-      <h3>Book online</h3>
-      <p>Send us a message with a photo of your shoes and we will reply with a price.</p>
-    </li>
-    <li>
-      <h3>Drop them off</h3>
-      <p>Bring your shoes to the workshop at a time that suits you.</p>
-    </li>
-    <li>
-      <h3>Walk away happy</h3>
-      <p>Most repairs are ready in 3 to 5 days. We text you when they are done.</p>
-    </li>
-  </ol>
-</section>
-<section id="why" class="why">
-  <h2>Why Heel To Toe?</h2>
-  <ul class="reasons">
-    <li><strong>Repair before replace.</strong> We only recommend new shoes when a repair truly isn't worth it.</li>
-    <li><strong>Clear prices.</strong> You know the price before we start. No surprises at pick-up.</li>
-    <li><strong>Student discount.</strong> 15% off every service with a valid student ID.</li>
-  </ul>
-</section>
-<section id="contact" class="contact">
-  <img src="Images/logo-light.svg" data-light-src="Images/logo-light.svg" data-dark-src="Images/logo-dark.svg" alt="Heel To Toe logo" width="160" height="160" class="logo contact-logo">
-  <h2>Ready to save your shoes?</h2>
-  <p>Send us a short message with a photo of your shoes. We reply within one working day.</p>
-  <a href="mailto:hello@heeltotoe.pl?subject=Repair%20request" class="button button-light">Book a repair by email</a>
-  <address>
-    <p><strong>Email:</strong> <a href="mailto:hello@heeltotoe.pl">hello@heeltotoe.pl</a></p>
-    <p><strong>Phone:</strong> <a href="tel:+48123456789">+48 123 456 789</a></p>
-    <p><strong>Workshop:</strong> ul. Example 12, 00-001 Szczecin</p>
-    <p><strong>Open:</strong> Monday to Friday 9:00–18:00, Saturday 10:00–14:00</p>
-  </address>
-</section>
-</main>
-<footer class="site-footer">
-  <p>&copy; 2026 Heel To Toe · heeltotoe.pl</p>
-  <p><a href="#top">Back to top</a></p>
-</footer>
-    </body>
+
+      <nav aria-label="Main menu">
+        <ul id="main-menu">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#about">About us</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#book" class="nav-cta">Book a repair</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main">
+      <span id="top"></span>
+
+      <section class="hero">
+        <div class="hero-text">
+          <p class="eyebrow">Shoe repair workshop in Szczecin</p>
+          <h1>Your favourite shoes deserve a second life.</h1>
+          <p>For anyone who would rather fix their shoes than buy new ones. We repair heels and soles, clean and polish, stretch tight pairs and make custom insoles, with the price agreed before we start.</p>
+          <div class="hero-actions">
+            <a href="#book" class="button">Book a repair</a>
+            <a href="#services" class="link">See services and prices</a>
+          </div>
+        </div>
+        <svg class="hero-art" viewBox="0 0 400 400" role="img" aria-labelledby="hero-art-title">
+          <title id="hero-art-title">A leather Chelsea boot with a fresh new heel, next to a cobbler's hammer</title>
+          <circle class="art-backdrop" cx="200" cy="205" r="175"/>
+          <ellipse class="art-shadow" cx="215" cy="338" rx="150" ry="12"/>
+          <g class="art-hammer" transform="rotate(-35 300 130)">
+            <rect class="art-handle" x="292" y="96" width="16" height="130" rx="7"/>
+            <rect class="art-metal" x="258" y="76" width="84" height="30" rx="8"/>
+          </g>
+          <g class="art-boot">
+            <path class="art-tab" d="M118 124 L122 92 Q130 84 138 92 L142 124"/>
+            <path class="art-leather" d="M108 122 H196 L200 204 C238 216 292 226 322 246 C348 260 354 288 336 298 H94 C86 258 94 196 108 122 Z"/>
+            <path class="art-elastic" d="M152 126 H182 L186 206 Q168 218 150 206 Z"/>
+            <path class="art-sole" d="M150 296 H338 C350 297 350 312 340 314 H150 Z"/>
+            <path class="art-heel" d="M90 296 H158 V330 H95 Z"/>
+            <line class="art-stitch" x1="104" y1="286" x2="326" y2="286"/>
+            <path class="art-shine" d="M232 230 C258 236 284 244 304 256"/>
+          </g>
+          <g class="art-sparkle">
+            <path d="M352 210 l5 13 l13 5 l-13 5 l-5 13 l-5 -13 l-13 -5 l13 -5 Z"/>
+            <path d="M60 190 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3 Z"/>
+            <path d="M84 96 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3 Z"/>
+          </g>
+        </svg>
+      </section>
+
+      <!-- HTT-18: the facts people look for most, right under the hero -->
+      <section class="quick-facts" aria-label="Key facts">
+        <ul>
+          <li><strong>Open</strong> Mon–Fri 9–18, Sat 10–14</li>
+          <li><strong>Where</strong> ul. Example 12, Szczecin</li>
+          <li><strong>Ready in</strong> 3–5 working days</li>
+          <li><strong>Students</strong> 15% off</li>
+        </ul>
+      </section>
+
+      <!-- HTT-01 + HTT-10: services with a price list for each -->
+      <section id="services" class="services">
+        <h2>What we do</h2>
+        <p class="section-intro">Bring us any pair: sneakers, office shoes, boots or heels.</p>
+        <div class="service-list">
+          <article class="service">
+            <h3>Heel and sole repair</h3>
+            <p>New heel tips, resoling and glued or stitched soles that hold for years, not weeks.</p>
+            <ul class="price-list">
+              <li><span>Heel tips (pair)</span> <span class="price">40 zł</span></li>
+              <li><span>New heels (pair)</span> <span class="price">70–110 zł</span></li>
+              <li><span>Glue or stitch a loose sole</span> <span class="price">50–90 zł</span></li>
+              <li><span>Full resole</span> <span class="price">120–180 zł</span></li>
+            </ul>
+          </article>
+          <article class="service">
+            <h3>Cleaning and polishing</h3>
+            <p>Deep cleaning for sneakers and a proper polish for leather, so your shoes look new again.</p>
+            <ul class="price-list">
+              <li><span>Leather clean and polish</span> <span class="price">30 zł</span></li>
+              <li><span>Suede or nubuck refresh</span> <span class="price">50 zł</span></li>
+              <li><span>Sneaker deep clean</span> <span class="price">60 zł</span></li>
+              <li><span>Waterproofing</span> <span class="price">25 zł</span></li>
+            </ul>
+          </article>
+          <article class="service">
+            <h3>Fit and comfort</h3>
+            <p>Shoe stretching and custom insoles for pairs that pinch, slip or make your feet ache.</p>
+            <ul class="price-list">
+              <li><span>Heel grips</span> <span class="price">30 zł</span></li>
+              <li><span>Stretching (pair)</span> <span class="price">50 zł</span></li>
+              <li><span>Custom insoles</span> <span class="price">120–200 zł</span></li>
+            </ul>
+          </article>
+        </div>
+        <p class="price-note">Prices are per pair. The final price depends on the damage and we confirm it after seeing your photo or your shoes, always before we start.</p>
+      </section>
+
+      <section id="how" class="how">
+        <h2>How it works</h2>
+        <ol class="steps">
+          <li>
+            <h3>Book online</h3>
+            <p>Fill in the <a href="#book">booking form</a> with a photo of your shoes and we will reply with a price.</p>
+          </li>
+          <li>
+            <h3>Drop them off</h3>
+            <p>Bring your shoes to the workshop on the day you picked.</p>
+          </li>
+          <li>
+            <h3>Walk away happy</h3>
+            <p>Most repairs are ready in 3 to 5 days. We text you when they are done.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- HTT-19: who is behind the workshop -->
+      <section id="about" class="about">
+        <h2>About us</h2>
+        <div class="about-grid">
+          <div class="about-text">
+            <p class="sample-note">Sample owner details: placeholder content for this school project.</p>
+            <p>Heel To Toe is run by <strong>Anna Kowalska</strong>, a trained shoemaker who has repaired shoes in Szczecin since 2012. She started the workshop because too many good shoes end up in the bin over one worn heel.</p>
+            <p>You can find us at ul. Example 12, Szczecin. Come in during <a href="#contact">opening hours</a> and see the work being done.</p>
+          </div>
+          <div class="about-reasons">
+            <h3>Why Heel To Toe?</h3>
+            <ul class="reasons">
+              <li><strong>Repair before replace.</strong> We only recommend new shoes when a repair truly isn't worth it.</li>
+              <li><strong>Clear prices.</strong> Every price is in our <a href="#services">price list</a> and agreed before we start. No surprises at pick-up.</li>
+              <li><strong>Student discount.</strong> 15% off every service with a valid student ID.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- HTT-11: reviews (sample content) -->
+      <section id="reviews" class="reviews" aria-labelledby="reviews-title">
+        <h2 id="reviews-title">What customers say</h2>
+        <p class="sample-note">Sample reviews: placeholder content for this school project.</p>
+        <div class="review-list">
+          <figure class="review">
+            <blockquote><p>My winter boots had a cracked heel. Two days later they looked better than when I bought them.</p></blockquote>
+            <figcaption>Marta <span>· New heels</span></figcaption>
+          </figure>
+          <figure class="review">
+            <blockquote><p>I sent a photo, got a price the same afternoon, and paid exactly that. No surprises.</p></blockquote>
+            <figcaption>Tomasz <span>· Full resole</span></figcaption>
+          </figure>
+          <figure class="review">
+            <blockquote><p>The custom insoles fixed my sore feet after long shifts. Great student discount too.</p></blockquote>
+            <figcaption>Ola <span>· Custom insoles</span></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- HTT-12: FAQ -->
+      <section id="faq" class="faq">
+        <h2>Questions and answers</h2>
+        <div class="faq-list">
+          <details>
+            <summary>Can you fix sneakers?</summary>
+            <p>Yes. We reglue soles, replace worn heel parts and deep clean most sneakers, including white leather and knit uppers.</p>
+          </details>
+          <details>
+            <summary>Do I pay before or after the repair?</summary>
+            <p>After. We agree the price with you first, and you pay when you pick up your shoes, by card or cash.</p>
+          </details>
+          <details>
+            <summary>What if my shoes can't be repaired?</summary>
+            <p>We tell you honestly before we start, and you don't pay anything.</p>
+          </details>
+          <details>
+            <summary>How long does a repair take?</summary>
+            <p>Most repairs take 3 to 5 working days. Heel tips are often ready while you wait.</p>
+          </details>
+          <details>
+            <summary>Do I need to book?</summary>
+            <p>No, you can just come in. Booking online gets you a price in advance and a drop-off day that suits you.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- HTT-08: booking form with photo upload -->
+      <section id="book" class="book" aria-labelledby="book-title">
+        <h2 id="book-title">Book a repair</h2>
+        <p class="section-intro">Tell us what's wrong and add a photo. We reply with a price within one working day. Fields marked <span class="required-mark" aria-hidden="true">*</span><span class="visually-hidden">with a star</span> are required.</p>
+
+        <form class="booking-form" id="booking-form" novalidate>
+          <div class="field">
+            <label for="name">Your name <span class="required-mark" aria-hidden="true">*</span></label>
+            <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-error">
+            <p class="field-error" id="name-error"></p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="email">Email <span class="required-mark" aria-hidden="true">*</span></label>
+              <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-error">
+              <p class="field-error" id="email-error"></p>
+            </div>
+            <div class="field">
+              <label for="phone">Phone <span class="optional">(optional, for a text when ready)</span></label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" pattern="[+0-9 ()\-]{9,}" aria-describedby="phone-error">
+              <p class="field-error" id="phone-error"></p>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="service">Service <span class="required-mark" aria-hidden="true">*</span></label>
+              <select id="service" name="service" required aria-describedby="service-error">
+                <option value="">Choose a service</option>
+                <option>Heel and sole repair</option>
+                <option>Cleaning and polishing</option>
+                <option>Stretching</option>
+                <option>Custom insoles</option>
+                <option>Not sure – please advise</option>
+              </select>
+              <p class="field-error" id="service-error"></p>
+            </div>
+            <div class="field">
+              <label for="date">Preferred drop-off day <span class="required-mark" aria-hidden="true">*</span></label>
+              <input type="date" id="date" name="date" required aria-describedby="date-hint date-error">
+              <p class="field-hint" id="date-hint">Monday to Saturday. We're closed on Sundays.</p>
+              <p class="field-error" id="date-error"></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="message">What's wrong with your shoes? <span class="required-mark" aria-hidden="true">*</span></label>
+            <textarea id="message" name="message" rows="4" required minlength="10" aria-describedby="message-error"></textarea>
+            <p class="field-error" id="message-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="photo">Photo of your shoes <span class="optional">(optional, but it helps us price it)</span></label>
+            <input type="file" id="photo" name="photo" accept="image/*" aria-describedby="photo-hint photo-error">
+            <p class="field-hint" id="photo-hint">JPG, PNG or HEIC, up to 5 MB.</p>
+            <p class="field-error" id="photo-error"></p>
+            <img class="photo-preview" id="photo-preview" alt="Preview of your uploaded photo" hidden>
+          </div>
+
+          <button type="submit" class="button">Send booking request</button>
+        </form>
+
+        <div class="form-success" id="form-success" tabindex="-1" hidden>
+          <h3>Thank you!</h3>
+          <p>We've got your request and will reply within one working day.</p>
+        </div>
+      </section>
+
+      <section id="contact" class="contact">
+        <img src="Images/logo-light.svg" alt="Heel To Toe logo" width="200" height="200" class="logo contact-logo show-light">
+        <img src="Images/logo-dark.svg" alt="Heel To Toe logo" width="200" height="200" class="logo contact-logo show-dark">
+        <h2>Prefer to write or call?</h2>
+        <p>Send us a short email with a photo of your shoes. We reply within one working day.</p>
+        <a href="mailto:hello@heeltotoe.pl?subject=Repair%20request" class="button button-light">Email us</a>
+        <address>
+          <p><strong>Email:</strong> <a href="mailto:hello@heeltotoe.pl">hello@heeltotoe.pl</a></p>
+          <p><strong>Phone:</strong> <a href="tel:+48123456789">+48 123 456 789</a></p>
+          <p><strong>Workshop:</strong> ul. Example 12, 00-001 Szczecin</p>
+          <p><strong>Open:</strong> Monday to Friday 9:00–18:00, Saturday 10:00–14:00</p>
+        </address>
+        <!-- HTT-13: directions -->
+        <p class="directions"><a href="https://www.google.com/maps/search/?api=1&amp;query=ul.%20Example%2012%2C%2000-001%20Szczecin" target="_blank" rel="noopener">Get directions <span class="visually-hidden">(opens Google Maps in a new tab)</span></a></p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>&copy; 2026 Heel To Toe · Shoe repair &amp; care in Szczecin · heeltotoe.pl</p>
+      <p>Website by Agata Świrska and Jane Munywoki (school project)</p>
+      <p><a href="#top">Back to top</a></p>
+    </footer>
+  </body>
 </html>

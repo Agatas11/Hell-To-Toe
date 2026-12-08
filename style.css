@@ -2,12 +2,15 @@
 /*  Colour palette  */
 :root {
   --primary: #190F0A;    /* espresso brown, same as the logo outline: text, contact section */
-  --secondary: #756255;  /* warm taupe: prices, step numbers, and focus states */
+  --secondary: #5E4C40;  /* warm taupe: prices, step numbers, and focus states (darkened for 7:1 contrast, HTT-17) */
   --background: #F5EDE3; /* cream, same as the inside of the logo */
   --accent: #472C1C;     /* leather brown: buttons and links */
+  --surface: #FBF7F2;    /* slightly lighter cream: cards and form fields */
+  --error: #A3261B;      /* form errors */
   --white: #FFFFFF;
   --button-label: var(--white);
   --badge-label: var(--white);
+  --header-height: 5.75rem;
   color-scheme: light;
 }
 
@@ -16,6 +19,8 @@
   --secondary: #C0A995;
   --background: #190F0A;
   --accent: #C9956B;
+  --surface: #241812;
+  --error: #FF9C8F;
   --button-label: #190F0A;
   --badge-label: #190F0A;
   color-scheme: dark;
@@ -26,8 +31,11 @@
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
+/* HTT-06: only scroll smoothly if the visitor hasn't asked for less motion */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
@@ -55,20 +63,57 @@ p { margin: 0 0 1em; }
 a { color: var(--accent); }
 
 a:focus-visible,
-.theme-toggle:focus-visible {
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
   outline: 3px solid var(--secondary);
   outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 20;
+  padding: 0.6rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--accent);
+  color: var(--button-label);
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  top: 1rem;
 }
 
 main > section {
   padding: clamp(3.5rem, 7vw, 5rem) 1.5rem;
   max-width: 1080px;
   margin: 0 auto;
+  /* HTT-03: keep headings clear of the sticky header after clicking a nav link */
+  scroll-margin-top: calc(var(--header-height) - 2.5rem);
 }
 
 .section-intro {
   max-width: 60ch;
   margin-bottom: 2.5rem;
+}
+
+/* Logo swap without JavaScript flicker: show the version that fits the theme */
+:root[data-theme="dark"] .show-light,
+:root:not([data-theme="dark"]) .show-dark {
+  display: none;
 }
 
 /*  Header and navigation  */
@@ -95,6 +140,31 @@ main > section {
   font-family: "Fredoka", "Trebuchet MS", sans-serif;
   font-size: 1.5rem;
   font-weight: 600;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+/* HTT-16: short line that says what the business does */
+.brand-tagline {
+  font-family: "Nunito", "Segoe UI", Arial, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--secondary);
+}
+
+.header-buttons {
+  display: flex;
+  gap: 0.5rem;
+  order: 3; /* desktop: brand, nav, buttons */
+}
+
+.site-header nav {
+  order: 2;
 }
 
 .site-header ul {
@@ -128,10 +198,12 @@ main > section {
 
 .site-header nav .nav-cta:hover {
   background: var(--primary);
+  color: var(--background);
   text-decoration: none;
 }
 
-.theme-toggle {
+.theme-toggle,
+.menu-toggle {
   min-height: 44px;
   padding: 0.45rem 0.9rem;
   border: 2px solid var(--primary);
@@ -144,9 +216,20 @@ main > section {
   transition: background-color 160ms ease, color 160ms ease;
 }
 
-.theme-toggle:hover {
+.theme-toggle:hover,
+.menu-toggle:hover,
+.menu-toggle[aria-expanded="true"] {
   background: var(--primary);
   color: var(--background);
+}
+
+.theme-icon {
+  display: none;
+}
+
+/* The menu button is only needed on small screens */
+.menu-toggle {
+  display: none;
 }
 
 .contact-logo {
@@ -159,10 +242,13 @@ main > section {
   display: inline-block;
   background: var(--accent);
   color: var(--button-label);
+  font: inherit;
   font-weight: 700;
   text-decoration: none;
   padding: 0.9rem 1.8rem;
+  border: 0;
   border-radius: 999px;
+  cursor: pointer;
 }
 
 .site-header nav .nav-cta,
@@ -172,6 +258,7 @@ main > section {
 
 .button:hover {
   background: var(--primary);
+  color: var(--background);
 }
 
 .button:active,
@@ -200,7 +287,18 @@ main > section {
 
 .hero-text p {
   font-size: 1.25rem;
-  max-width: 34ch;
+  max-width: 38ch;
+}
+
+.hero-text .eyebrow {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: 0.3rem 0.9rem;
+  border: 2px solid var(--secondary);
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--secondary);
 }
 
 .hero-actions {
@@ -213,6 +311,10 @@ main > section {
 
 .hero-actions .link {
   font-weight: 700;
+}
+
+.hero-actions .link:hover {
+  text-decoration-thickness: 3px;
 }
 
 .hero-art {
@@ -251,8 +353,29 @@ main > section {
 .hero-art .art-metal  { fill: var(--background); }
 .hero-art .art-sparkle { fill: var(--secondary); }
 
-.hero-actions .link:hover {
-  text-decoration-thickness: 3px;
+/*  Quick facts (HTT-18)  */
+main > section.quick-facts {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.quick-facts ul {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin: 0;
+  padding: 1.25rem 1.5rem;
+  list-style: none;
+  border: 2px solid var(--primary);
+  border-radius: 1rem;
+  background: var(--surface);
+}
+
+.quick-facts strong {
+  display: block;
+  font-family: "Fredoka", "Trebuchet MS", sans-serif;
+  font-weight: 500;
+  color: var(--secondary);
 }
 
 /*  Services  */
@@ -267,11 +390,32 @@ main > section {
   padding-top: 1.25rem;
 }
 
+.price-list {
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+}
+
+.price-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px dashed var(--secondary);
+}
+
 .price {
   font-family: "Fredoka", "Trebuchet MS", sans-serif;
-  font-size: 1.3rem;
+  font-size: 1.15rem;
   color: var(--secondary);
-  margin: 0;
+  white-space: nowrap;
+}
+
+.price-note {
+  max-width: 70ch;
+  margin: 2.5rem 0 0;
+  font-size: 0.95rem;
 }
 
 /*  How it works  */
@@ -303,10 +447,22 @@ main > section {
   font-size: 1.4rem;
 }
 
+/*  About us (HTT-19)  */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  margin-top: 1.5rem;
+}
+
+.about-text p {
+  max-width: 55ch;
+}
+
 /* Why us  */
 .reasons {
   list-style: none;
-  margin: 2rem 0 0;
+  margin: 0;
   padding: 0;
   max-width: 62ch;
 }
@@ -321,6 +477,198 @@ main > section {
   font-weight: 500;
   font-size: 1.2rem;
   display: block;
+}
+
+/*  Reviews  */
+.sample-note {
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--secondary);
+}
+
+.review-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.review {
+  margin: 0;
+  padding: 1.5rem;
+  border: 2px solid var(--primary);
+  border-radius: 1rem;
+  background: var(--surface);
+}
+
+.review blockquote {
+  margin: 0 0 1rem;
+}
+
+.review blockquote p::before { content: "“"; }
+.review blockquote p::after  { content: "”"; }
+
+.review figcaption {
+  font-weight: 700;
+}
+
+.review figcaption span {
+  font-weight: 400;
+  color: var(--secondary);
+}
+
+/*  FAQ  */
+.faq-list {
+  max-width: 70ch;
+  margin-top: 2rem;
+}
+
+.faq details {
+  border-bottom: 1px solid var(--secondary);
+}
+
+.faq summary {
+  position: relative;
+  padding: 1rem 2.5rem 1rem 0;
+  font-family: "Fredoka", "Trebuchet MS", sans-serif;
+  font-size: 1.2rem;
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: "+";
+  position: absolute;
+  right: 0.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.6rem;
+  color: var(--secondary);
+}
+
+.faq details[open] summary::after {
+  content: "–";
+}
+
+.faq details p {
+  margin: 0 0 1.25rem;
+}
+
+/*  Booking form  */
+.booking-form {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 760px;
+  padding: clamp(1.25rem, 4vw, 2.25rem);
+  border: 2px solid var(--primary);
+  border-radius: 1.25rem;
+  background: var(--surface);
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 700;
+}
+
+.required-mark {
+  color: var(--error);
+}
+
+.optional {
+  font-weight: 400;
+  color: var(--secondary);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.7rem 0.9rem;
+  border: 2px solid var(--secondary);
+  border-radius: 0.6rem;
+  background: var(--background);
+  color: var(--primary);
+  font: inherit;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field input[type="file"] {
+  padding: 0.55rem;
+  cursor: pointer;
+}
+
+.field input:hover,
+.field select:hover,
+.field textarea:hover {
+  border-color: var(--primary);
+}
+
+.field [aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+.field-hint {
+  margin: 0.35rem 0 0;
+  font-size: 0.9rem;
+  color: var(--secondary);
+}
+
+.field-error {
+  margin: 0.35rem 0 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--error);
+}
+
+.field-error:empty {
+  display: none;
+}
+
+.photo-preview {
+  display: block;
+  max-width: 200px;
+  max-height: 200px;
+  margin-top: 0.75rem;
+  border-radius: 0.6rem;
+  border: 2px solid var(--secondary);
+  object-fit: cover;
+}
+
+.photo-preview[hidden] {
+  display: none;
+}
+
+.booking-form .button {
+  justify-self: start;
+}
+
+.form-success {
+  max-width: 760px;
+  padding: 2rem;
+  border: 2px solid var(--primary);
+  border-radius: 1.25rem;
+  background: var(--surface);
+}
+
+.form-success:focus {
+  outline: 3px solid var(--secondary);
+  outline-offset: 3px;
 }
 
 /*  Contact  */
@@ -345,8 +693,26 @@ main > section.contact {
   margin: 0 0 0.4rem;
 }
 
-.contact address a {
+.contact a {
   color: var(--background);
+}
+
+.contact .button-light {
+  color: var(--primary);
+}
+
+.contact .button-light:hover {
+  color: var(--button-label);
+}
+
+.contact > p.directions {
+  margin: 1.5rem auto 0;
+  font-weight: 700;
+}
+
+/* HTT-04: the contact section has the opposite colours, so the focus ring does too */
+.contact a:focus-visible {
+  outline-color: var(--background);
 }
 
 /* Footer */
@@ -363,6 +729,17 @@ main > section.contact {
   margin: 0;
 }
 
+/* Tablet */
+@media (max-width: 960px) {
+  .review-list {
+    grid-template-columns: 1fr;
+  }
+
+  .quick-facts ul {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
 /* Mobile */
 @media (max-width: 760px) {
   .hero {
@@ -376,17 +753,103 @@ main > section.contact {
   }
 
   .service-list,
-  .steps {
+  .steps,
+  .field-row,
+  .about-grid {
     grid-template-columns: 1fr;
   }
 
   main > section {
     padding: clamp(3rem, 7vw, 3.5rem) 1.25rem;
   }
+
+  .site-header {
+    padding: 0.6rem 1rem;
+  }
+
+  .header-buttons {
+    order: 2;
+  }
+
+  .brand {
+    font-size: 1.25rem;
+  }
+
+  .brand .logo {
+    width: 52px;
+    height: 52px;
+  }
+
+  .brand-tagline {
+    font-size: 0.78rem;
+  }
+
+  /* Theme button shrinks to an icon; the text stays for screen readers */
+  .theme-toggle {
+    min-width: 44px;
+    padding: 0.45rem 0.7rem;
+  }
+
+  .theme-icon {
+    display: inline;
+    font-size: 1.15rem;
+    line-height: 1;
+  }
+
+  .theme-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  /* HTT-09: hamburger menu (only when JavaScript runs, so the links are never lost) */
+  .js .menu-toggle {
+    display: inline-block;
+  }
+
+  .js .site-header nav {
+    order: 3;
+    flex-basis: 100%;
+    display: none;
+  }
+
+  .js .site-header.menu-open nav {
+    display: block;
+  }
+
+  .js .site-header ul {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding-bottom: 0.5rem;
+  }
+
+  .js .site-header nav a {
+    display: block;
+    padding: 0.75rem 0.25rem;
+  }
+
+  .js .site-header nav .nav-cta {
+    margin-top: 0.5rem;
+    padding: 0.75rem 1.1rem;
+    text-align: center;
+  }
+}
+
+@media (max-width: 340px) {
+  .brand-name {
+    font-size: 1.05rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .theme-toggle {
+  .theme-toggle,
+  .menu-toggle,
+  .button,
+  .site-header nav .nav-cta {
     transition: none;
   }
 }
